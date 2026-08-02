@@ -1,0 +1,17 @@
+! Representative sanitized excerpt
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.100.0 0.0.0.255 area 0
+ network 192.168.200.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/0/0.10
+ passive-interface GigabitEthernet0/0/0.20
+!
+ip access-list standard MGMT_SSH_ONLY
+ permit 192.168.100.0 0.0.0.255
+ deny any log
+!
+line vty 0 4
+ transport input ssh
+ login local
+ access-class MGMT_SSH_ONLY in
+! Passwords and keys intentionally omitted.

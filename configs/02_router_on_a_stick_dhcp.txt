@@ -1,0 +1,16 @@
+! Representative sanitized excerpt
+ip dhcp excluded-address 192.168.100.254
+ip dhcp excluded-address 192.168.200.254
+!
+interface GigabitEthernet0/0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.100.254 255.255.255.0
+!
+interface GigabitEthernet0/0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.200.254 255.255.255.0
+!
+ip dhcp pool VLAN10_USERS
+ network 192.168.100.0 255.255.255.0
+ default-router 192.168.100.254
+ dns-server 172.19.0.10
